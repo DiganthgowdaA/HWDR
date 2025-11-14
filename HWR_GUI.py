@@ -12,7 +12,6 @@ import pyautogui
 windo = Tk()
 windo.configure(background='white')
 windo.title("Digit Recognition")
-# model = load_model('./training/MNIST_TF2.h5')
 model = load_model('./training/MNIST_TF2.h5')
 
 windo.geometry('1120x820')
@@ -26,10 +25,10 @@ def destroy_widget(widget):
 
 def pred_digit():
     global no,no1
- # del   # ps = canvas.postscript(colormode='color')
+    ps = canvas.postscript(colormode='color')
 
     # use PIL to convert to PNG
- # del   # im1 = PIL.Image.open(io.BytesIO(ps.encode('utf-8')))
+    im1 = PIL.Image.open(io.BytesIO(ps.encode('utf-8')))
 
     # Get coordinates of the canvas area on the screen
     x = windo.winfo_rootx() + canvas.winfo_x()
@@ -48,8 +47,6 @@ def pred_digit():
     img = img.reshape(1, 28, 28, 1)
     img = 1 - (img / 255.0)
 
-
-    # Chatgpt code
     import cv2
 
     # Convert to OpenCV image
@@ -82,28 +79,28 @@ def pred_digit():
                    fg="white", bg="red", font=('times', 16, 'bold'))
     no1.place(x=460, y=415)
 
-
-
-    img = im1.resize((28,28))
-    #convert rgb to grayscale
-    img = img.convert('L')
-    img = np.array(img)
-    #reshaping to support our model input and normalizing
-    img = img.reshape(1,28,28,1)
-    img = img/255.0
-    #predicting the class
-    res = model.predict([img])[0]
-    pred =  np.argmax(res)
-    acc = max(res)
-    no = tk.Label(windo, text='Predicted Digit is: '+str(pred), width=34, height=1,
-                  fg="white", bg="midnightblue",
-                  font=('times', 16, ' bold '))
-    no.place(x=460, y=380)
-
-    no1 = tk.Label(windo, text='Prediction Accuracy is: '+str(acc), width=34, height=1,
-                   fg="white", bg="red",
-                   font=('times', 16, ' bold '))
-    no1.place(x=460, y=415)
+    #
+    #
+    # img = im1.resize((28,28))
+    # #convert rgb to grayscale
+    # img = img.convert('L')
+    # img = np.array(img)
+    # #reshaping to support our model input and normalizing
+    # img = img.reshape(1,28,28,1)
+    # img = img/255.0
+    # #predicting the class
+    # res = model.predict([img])[0]
+    # pred =  np.argmax(res)
+    # acc = max(res)
+    # no = tk.Label(windo, text='Predicted Digit is: '+str(pred), width=34, height=1,
+    #               fg="white", bg="midnightblue",
+    #               font=('times', 16, ' bold '))
+    # no.place(x=460, y=380)
+    #
+    # no1 = tk.Label(windo, text='Prediction Accuracy is: '+str(acc), width=34, height=1,
+    #                fg="white", bg="red",
+    #                font=('times', 16, ' bold '))
+    # no1.place(x=460, y=415)
 
 def draw_digit(event):
 #    canvas.configure(background="black")

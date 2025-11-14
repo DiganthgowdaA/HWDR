@@ -1,18 +1,3 @@
-# import tensorflow as tf
-# from tensorflow.keras.models import load_model
-#
-# old_model = load_model('./training/MNIST.h5', compile=False)
-#
-# new_input = tf.keras.Input(shape=(28,28,1))
-# new_model = tf.keras.Sequential(old_model.layers)
-# new_model.build(input_shape=(None,28,28,1))
-# new_model.save('./training/MNIST_TF2.h5')
-#
-# print("✅ Model converted and saved as MNIST_TF2.h5")
-#
-#
-
-
 import tensorflow as tf
 from tensorflow.keras.datasets import mnist
 from tensorflow.keras.models import Sequential
